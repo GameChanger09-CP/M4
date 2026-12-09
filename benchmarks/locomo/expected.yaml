@@ -1,0 +1,33 @@
+# Expected Paper Metrics for LoCoMo (Liang et al., IEEE TASLP 2026, Table 2)
+# NOTE: Do NOT guess or hallucinate numbers. Fill in exact values from Table 2 in paper.
+dataset: "locomo"
+model: "qwen2.5:7b-instruct"
+gamma: 0.5
+temperature: 0.8
+
+metrics:
+  f1: 23.35
+  bleu_1: 19.04
+  bleu_4: null
+  rouge_1: null
+  rouge_2: null
+  rouge_l: null
+  accuracy: null
+
+categories:
+  single_hop:
+    f1: 25.61
+    bleu_1: 22.03
+  temporal:
+    f1: 26.02
+    bleu_1: 21.84
+  multi_hop:
+    f1: 25.05
+    bleu_1: 19.83
+  open_domain:
+    f1: 16.70
+    bleu_1: 12.44
+
+notes:
+  - "Category 5 (Adversarial) is excluded following the paper protocol (leaving exactly 1,540 QA pairs)."
+  - "Open-source embedding model bge-small-en-v1.5 (384 dimensions) used instead of closed-source text-embedding-3-large."
